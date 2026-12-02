@@ -15,11 +15,11 @@ let computerWins = 0;
 
 //function play round
 function playRound(playerChoice) {
-    console.log('playuer has picked' + playerChoice)
+    console.log('playuer has picked' + playerChoice);
 
     //Get computer choice
-    let randomNumber = Math.floor(Math.random()*3)
-    let computerChoice 
+    let randomNumber = Math.floor(Math.random()*3);
+    let computerChoice ;
 
     switch (randomNumber) {
         case 0:
@@ -29,8 +29,12 @@ function playRound(playerChoice) {
             computerChoice = 'Paper';
             break;
         case 2:
-            computerChoice = 'Scissors'
+            computerChoice = 'Scissors';
             break;
     }
-    console.log("computerChoice " + computerChoice)
+    console.log("computerChoice " + computerChoice);
+
+    //show choices as images on screen
+    document.getElementById('playerImg').src = "images/" + playerChoice + ".svg"
+    document.getElementById('computerImg').src = "images/" + computerChoice + ".svg"
 }
