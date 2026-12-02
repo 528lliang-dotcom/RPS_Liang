@@ -21,18 +21,15 @@ function playRound(playerChoice) {
     let randomNumber = Math.floor(Math.random()*3);
     let computerChoice ;
 
-    switch (randomNumber) {
-        case 0:
-            computerChoice = 'Rock';
-            break;
-        case 1:
-            computerChoice = 'Paper';
-            break;
-        case 2:
-            computerChoice = 'Scissors';
-            break;
-    }
-    console.log("computerChoice " + computerChoice);
+      if (randomNumber === 0) {
+          computerChoice = "rock";
+      } else if (randomNumber === 1) {
+          computerChoice = "paper";
+      } else {
+          computerChoice = "scissors";
+      };
+
+    console.log("Computer picked: " + computerChoice);
 
     //show choices as images on screen
     document.getElementById('playerImg').src = "images/" + playerChoice + ".svg"
