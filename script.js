@@ -22,11 +22,11 @@ function playRound(playerChoice) {
     let computerChoice ;
 
       if (randomNumber === 0) {
-          computerChoice = "rock";
+          computerChoice = "Rock";
       } else if (randomNumber === 1) {
-          computerChoice = "paper";
+          computerChoice = "Paper";
       } else {
-          computerChoice = "scissors";
+          computerChoice = "Scissors";
       };
 
     console.log("Computer picked: " + computerChoice);
@@ -34,4 +34,16 @@ function playRound(playerChoice) {
     //show choices as images on screen
     document.getElementById('playerImg').src = "images/" + playerChoice + ".svg"
     document.getElementById('computerImg').src = "images/" + computerChoice + ".svg"
+
+    let winner
+    
+    if (playerChoice === computerChoice) {
+        winner = 'tie'
+    } else if ( (playerChoice === 'Rock' && computerChoice === 'Scissors') || (playerChoice === 'Paper' && computerChoice === 'Rock') || (playerChoice === 'Scissors' && computerChoice === 'Paper') ) {
+        winner = 'player'
+    } else {
+        winner = 'computer'
+    }
+
+    console.log('The winner is ' + winner)
 }
