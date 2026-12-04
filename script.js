@@ -20,14 +20,17 @@ function playRound(playerChoice) {
     //Get computer choice
     let randomNumber = Math.floor(Math.random()*3);
     let computerChoice ;
-
-      if (randomNumber === 0) {
-          computerChoice = "Rock";
-      } else if (randomNumber === 1) {
-          computerChoice = "Paper";
-      } else {
-          computerChoice = "Scissors";
-      };
+    switch (randomNumber) {
+        case 0:
+            computerChoice = "Rock";
+            break;
+        case 1:
+            computerChoice = "Paper";
+            break;
+        case 2:
+            computerChoice = "Scissors";
+            break;
+    };
 
     console.log("Computer picked: " + computerChoice);
 
@@ -37,7 +40,19 @@ function playRound(playerChoice) {
 
     let winner
     
-    if (playerChoice === computerChoice) {
+    switch (playerChoice, computerChoice) {
+        case (playerChoice === computerChoice):
+            winner = 'tie'
+            document.getElementById('roundResult').textContent = `${playerName.toUpperCase()} picked ${playerChoice.toLowerCase()}. Computer picked ${computerChoice.toLowerCase()}. Its a tie.`
+            break;
+        case ( (playerChoice === 'Rock' && computerChoice === 'Scissors') || (playerChoice === 'Paper' && computerChoice === 'Rock') || (playerChoice === 'Scissors' && computerChoice === 'Paper') ):
+            winner = 'player'
+        playerWins++
+        document.getElementById('playerScore').textContent = playerWins
+        document.getElementById('roundResult').textContent = `${playerName.toUpperCase()} picked ${playerChoice.toLowerCase()}. Computer picked ${computerChoice.toLowerCase()}. ${playerName.toUpperCase()} wins`
+    }
+
+    /*if (playerChoice === computerChoice) {
         winner = 'tie'
         document.getElementById('roundResult').textContent = playerName.toUpperCase() + ' picked ' + playerChoice.toLowerCase() + '. Computer picked ' + computerChoice.toLowerCase() + '. Its a tie.'
     } else if ( (playerChoice === 'Rock' && computerChoice === 'Scissors') || (playerChoice === 'Paper' && computerChoice === 'Rock') || (playerChoice === 'Scissors' && computerChoice === 'Paper') ) {
@@ -50,7 +65,7 @@ function playRound(playerChoice) {
         computerWins++
         document.getElementById('computerScore').textContent = computerWins
         document.getElementById('roundResult').textContent = playerName.toUpperCase() + ' picked ' + playerChoice.toLowerCase() + '. Computer picked ' + computerChoice.toLowerCase() + '. Computer wins.'
-    }
+    }*/
 
     console.log('The winner is ' + winner)
     
