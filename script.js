@@ -41,9 +41,13 @@ function playRound(playerChoice) {
         winner = 'tie'
     } else if ( (playerChoice === 'Rock' && computerChoice === 'Scissors') || (playerChoice === 'Paper' && computerChoice === 'Rock') || (playerChoice === 'Scissors' && computerChoice === 'Paper') ) {
         winner = 'player'
+        playerWins++
     } else {
         winner = 'computer'
+        computerWins++
     }
 
     console.log('The winner is ' + winner)
+    console.log(playerWins, computerWins)
+
 }
