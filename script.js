@@ -39,15 +39,43 @@ function playRound(playerChoice) {
     
     if (playerChoice === computerChoice) {
         winner = 'tie'
+        document.getElementById('roundResult').textContent = playerName.toUpperCase() + ' picked ' + playerChoice.toLowerCase() + '. Computer picked ' + computerChoice.toLowerCase() + '. Its a tie.'
     } else if ( (playerChoice === 'Rock' && computerChoice === 'Scissors') || (playerChoice === 'Paper' && computerChoice === 'Rock') || (playerChoice === 'Scissors' && computerChoice === 'Paper') ) {
         winner = 'player'
         playerWins++
+        document.getElementById('playerScore').textContent = playerWins
+        document.getElementById('roundResult').textContent = playerName.toUpperCase() + ' picked ' + playerChoice.toLowerCase() + '. Computer picked ' + computerChoice.toLowerCase() + '. ' + playerName.toUpperCase() + ' wins.'
     } else {
         winner = 'computer'
         computerWins++
+        document.getElementById('computerScore').textContent = computerWins
+        document.getElementById('roundResult').textContent = playerName.toUpperCase() + ' picked ' + playerChoice.toLowerCase() + '. Computer picked ' + computerChoice.toLowerCase() + '. Computer wins.'
     }
 
     console.log('The winner is ' + winner)
+    
+
     console.log(playerWins, computerWins)
 
+    if (playerWins === 2) {
+        document.getElementById('winMessage').textContent = 'Series over, ' + playerName + ' wins!'
+        document.getElementById('winBanner').classList.remove("d-none")
+        document.getElementById('choiceButtons').classList.add('d-none')
+    } else if  (computerWins === 2) {
+        document.getElementById('winMessage').textContent = 'Series over, comupter wins!'
+        document.getElementById('winBanner').classList.remove("d-none")
+        document.getElementById('choiceButtons').classList.add('d-none')
+    }
+
+}
+
+function resetGame() {
+    playerWins = 0
+    computerWins = 0
+    document.getElementById('playerScore').textContent = playerWins
+    document.getElementById('computerScore').textContent = computerWins
+    document.getElementById('playerImg').src = 'images/mystery.svg'
+    document.getElementById('computerImg').src = 'images/mystery.svg'
+    document.getElementById('winBanner').classList.add('d-none')
+    document.getElementById('choiceButtons').classList.remove('d-none')
 }
