@@ -12,6 +12,7 @@ document.getElementById("playerLabel").textContent =  playerName;
 //set scoring variables
 let playerWins = 0;
 let computerWins = 0;
+let bestOf = 3;
 
 //function play round
 function playRound(playerChoice) {
@@ -43,17 +44,17 @@ function playRound(playerChoice) {
     
     if (playerChoice === computerChoice) {
         winner = 'tie'
-        document.getElementById('roundResult').textContent = playerName.toUpperCase() + ' picked ' + playerChoice.toLowerCase() + '. Computer picked ' + computerChoice.toLowerCase() + '. Its a tie.'
+        document.getElementById('roundResult').textContent = playerName + ' picked ' + playerChoice.toLowerCase() + '. Computer picked ' + computerChoice.toLowerCase() + '. Its a tie.'
     } else if ( (playerChoice === 'Rock' && computerChoice === 'Scissors') || (playerChoice === 'Paper' && computerChoice === 'Rock') || (playerChoice === 'Scissors' && computerChoice === 'Paper') ) {
         winner = 'player'
         playerWins++
         document.getElementById('playerScore').textContent = playerWins
-        document.getElementById('roundResult').textContent = playerName.toUpperCase() + ' picked ' + playerChoice.toLowerCase() + '. Computer picked ' + computerChoice.toLowerCase() + '. ' + playerName.toUpperCase() + ' wins.'
+        document.getElementById('roundResult').textContent = playerName + ' picked ' + playerChoice.toLowerCase() + '. Computer picked ' + computerChoice.toLowerCase() + '. ' + playerName + ' wins.'
     } else {
         winner = 'computer'
         computerWins++
         document.getElementById('computerScore').textContent = computerWins
-        document.getElementById('roundResult').textContent = playerName.toUpperCase() + ' picked ' + playerChoice.toLowerCase() + '. Computer picked ' + computerChoice.toLowerCase() + '. Computer wins.'
+        document.getElementById('roundResult').textContent = playerName + ' picked ' + playerChoice.toLowerCase() + '. Computer picked ' + computerChoice.toLowerCase() + '. Computer wins.'
     }
 
     console.log('The winner is ' + winner)
@@ -61,11 +62,11 @@ function playRound(playerChoice) {
 
     console.log(playerWins, computerWins)
 
-    if (playerWins === 2) {
+    if (playerWins === Math.ceil(bestOf/2)) {
         document.getElementById('winMessage').textContent = 'Series over, ' + playerName + ' wins!'
         document.getElementById('winBanner').classList.remove("d-none")
         document.getElementById('choiceButtons').classList.add('d-none')
-    } else if  (computerWins === 2) {
+    } else if  (computerWins === Math.ceil(bestOf/2)) {
         document.getElementById('winMessage').textContent = 'Series over, comupter wins!'
         document.getElementById('winBanner').classList.remove("d-none")
         document.getElementById('choiceButtons').classList.add('d-none')
@@ -73,7 +74,7 @@ function playRound(playerChoice) {
 
 }
 
-function resetGame() {
+function resetGame(roundCount = bestOf) {
     playerWins = 0
     computerWins = 0
     document.getElementById('playerScore').textContent = playerWins
@@ -82,4 +83,13 @@ function resetGame() {
     document.getElementById('computerImg').src = 'images/mystery.svg'
     document.getElementById('winBanner').classList.add('d-none')
     document.getElementById('choiceButtons').classList.remove('d-none')
+    bestOf = roundCount
+}
+
+function moreRounds() {
+    if (document.getElementById('moreRounds').classList.contains('d-none')) {
+        document.getElementById('moreRounds').classList.remove('d-none')
+    } else {
+        document.getElementById('moreRounds').classList.add('d-none')
+    }
 }

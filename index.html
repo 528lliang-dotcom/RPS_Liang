@@ -12,7 +12,7 @@
   <nav class="navbar site-nav">
     <div class="container">
       <span class="navbar-brand">Rock Paper Scissors</span>
-      <span class="nav-tag">Best of 3</span>
+      <span class="nav-tag" id="bestOf">Best of 3</span>
     </div>
   </nav>
 
@@ -75,6 +75,14 @@
     <section class="win-banner text-center d-none" id="winBanner">
       <h2 id="winMessage">Series over!</h2>
       <button class="btn btn-reset" id="resetBtn" onclick="resetGame()">Play Again</button>
+      <button class="btn btn-reset" onclick="moreRounds()">More Rounds?</button>
+      <br>
+      <div id="moreRounds" class="d-none">
+        <button class="btn btn-reset" onclick="resetGame(3)">Best of 3</button>
+        <button class="btn btn-reset" onclick="resetGame(5)">Best of 5</button>
+        <button class="btn btn-reset" onclick="resetGame(7)">Best of 7</button>
+        <button class="btn btn-reset" onclick="resetGame(9)">Best of 9</button>
+      </div>
     </section>
 
   </main>
