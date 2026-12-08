@@ -86,6 +86,7 @@ function resetGame(roundCount = bestOf) {
     bestOf = roundCount
     document.getElementById('bestOf').textContent = `Best of ${roundCount}`
     document.getElementById('lead').textContent = `First to win ${Math.ceil(roundCount/2)} rounds takes the series.`
+    document.getElementById('moreRounds').classList.add('d-none')
 }
 
 function moreRounds() {
