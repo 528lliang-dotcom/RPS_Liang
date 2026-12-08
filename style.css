@@ -1,11 +1,11 @@
 :root {
-  --main-color: #1a6fa8;
-  --accent-color: #f2a900;
-  --page-bg: #f4f6f9;
-  --card-bg: #ffffff;
-  --text-color: #1b1f2a;
-  --win-color: #1e8a4c;
-  --lose-color: #b3261e;
+  --main-color: #4800ce;
+  --accent-color: #ff22da;
+  --page-bg: #00122c;
+  --card-bg: #000000;
+  --text-color: #effffa;
+  --win-color: #00f86c;
+  --lose-color: #ff131e;
 }
 
 body {

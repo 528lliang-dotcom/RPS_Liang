@@ -67,7 +67,7 @@ function playRound(playerChoice) {
         document.getElementById('winBanner').classList.remove("d-none")
         document.getElementById('choiceButtons').classList.add('d-none')
     } else if  (computerWins === Math.ceil(bestOf/2)) {
-        document.getElementById('winMessage').textContent = 'Series over, comupter wins!'
+        document.getElementById('winMessage').textContent = 'Series over, computer wins!'
         document.getElementById('winBanner').classList.remove("d-none")
         document.getElementById('choiceButtons').classList.add('d-none')
     }
