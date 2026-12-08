@@ -86,7 +86,7 @@ body {
 
 .btn-choice {
   background-color: var(--main-color);
-  color: #ffffff;
+  color: var(--text-color);
   font-weight: bold;
   padding: 12px;
   border-radius: 10px;
@@ -94,7 +94,7 @@ body {
 
 .btn-choice:hover {
   background-color: var(--text-color);
-  color: #ffffff;
+  color: var(--main-color);
 }
 
 .win-banner {
