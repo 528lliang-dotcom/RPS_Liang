@@ -95,3 +95,7 @@ function moreRounds() {
         document.getElementById('moreRounds').classList.add('d-none')
     }
 }
+
+/*function test() {
+    document.querySelector(':root').style.setProperty('--main-color', '#fff')
+}*/
