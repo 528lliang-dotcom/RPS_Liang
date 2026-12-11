@@ -67,10 +67,12 @@ function playRound(playerChoice) {
         document.getElementById('winMessage').textContent = 'Series over, ' + playerName + ' wins!'
         document.getElementById('winBanner').classList.remove("d-none")
         document.getElementById('choiceButtons').classList.add('d-none')
+        document.querySelector(':root').style.setProperty('--main-color', 'var(--win-color)')
     } else if  (computerWins === Math.ceil(bestOf/2)) {
         document.getElementById('winMessage').textContent = 'Series over, computer wins!'
         document.getElementById('winBanner').classList.remove("d-none")
         document.getElementById('choiceButtons').classList.add('d-none')
+        document.querySelector(':root').style.setProperty('--main-color', 'var(--lose-color)')
     }
 
 }
@@ -89,6 +91,7 @@ function resetGame(roundCount = bestOf) {
     document.getElementById('bestOf').textContent = `Best of ${roundCount}`
     document.getElementById('lead').textContent = `First to win ${Math.ceil(roundCount/2)} rounds takes the series.`
     document.getElementById('moreRounds').classList.add('d-none')
+    document.querySelector(':root').style.setProperty('--main-color', '#4800ce')
 }
 
 //shows more round options
