@@ -9,7 +9,7 @@ if (playerName === "" || playerName === null) {
 document.getElementById("greeting").textContent = 'Welcome, ' + playerName + "!";
 document.getElementById("playerLabel").textContent =  playerName;
 
-//set scoring variables
+//set scoring variables including amount needed to win
 let playerWins = 0;
 let computerWins = 0;
 let bestOf = 3;
@@ -20,7 +20,7 @@ function playRound(playerChoice) {
 
     //Get computer choice
     let randomNumber = Math.floor(Math.random()*3);
-    let computerChoice ;
+    let computerChoice;
     switch (randomNumber) {
         case 0:
             computerChoice = "Rock";
@@ -41,7 +41,7 @@ function playRound(playerChoice) {
 
     let winner
     
-    
+    //decides the winner
     if (playerChoice === computerChoice) {
         winner = 'tie'
         document.getElementById('roundResult').textContent = playerName + ' picked ' + playerChoice.toLowerCase() + '. Computer picked ' + computerChoice.toLowerCase() + '. Its a tie.'
@@ -62,6 +62,7 @@ function playRound(playerChoice) {
 
     console.log(playerWins, computerWins)
 
+    //decide series winner
     if (playerWins === Math.ceil(bestOf/2)) {
         document.getElementById('winMessage').textContent = 'Series over, ' + playerName + ' wins!'
         document.getElementById('winBanner').classList.remove("d-none")
@@ -74,6 +75,7 @@ function playRound(playerChoice) {
 
 }
 
+//reset everything
 function resetGame(roundCount = bestOf) {
     playerWins = 0
     computerWins = 0
@@ -89,6 +91,7 @@ function resetGame(roundCount = bestOf) {
     document.getElementById('moreRounds').classList.add('d-none')
 }
 
+//shows more round options
 function moreRounds() {
     if (document.getElementById('moreRounds').classList.contains('d-none')) {
         document.getElementById('moreRounds').classList.remove('d-none')
@@ -96,7 +99,3 @@ function moreRounds() {
         document.getElementById('moreRounds').classList.add('d-none')
     }
 }
-
-/*function test() {
-    document.querySelector(':root').style.setProperty('--main-color', '#fff')
-}*/
