@@ -119,7 +119,7 @@ body {
   font-size: 0.85rem;
   color: #5b6478;
 }
-
+/*need to find a way to change the animation every time the image changes*/
 #playerImg {
   transition-duration: 0.5s;
 }
