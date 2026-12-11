@@ -3,7 +3,7 @@
 let playerName = prompt("What is your name?");
 
 if (playerName === "" || playerName === null) {
-    playerName = "idiot";
+    playerName = "Idiot";
 };
 
 document.getElementById("greeting").textContent = 'Welcome, ' + playerName + "!";

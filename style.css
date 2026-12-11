@@ -119,3 +119,21 @@ body {
   font-size: 0.85rem;
   color: #5b6478;
 }
+
+#playerImg {
+  transition-duration: 0.5s;
+}
+
+#playerImg:hover {
+  transition-duration: 0.1s;
+  transform: rotate(30deg);
+}
+
+#computerImg {
+  transition-duration: 0.5s;
+}
+
+#computerImg:hover {
+  transition-duration: 0.1s;
+  transform: rotate(-30deg)
+}
