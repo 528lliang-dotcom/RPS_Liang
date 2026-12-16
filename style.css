@@ -119,7 +119,6 @@ body {
   font-size: 0.85rem;
   color: #5b6478;
 }
-/*need to find a way to change the animation every time the image changes*/
 #playerImg {
   transition-duration: 0.5s;
 }
@@ -135,5 +134,43 @@ body {
 
 #computerImg:hover {
   transition-duration: 0.1s;
-  transform: rotate(-30deg)
+  transform: rotate(-30deg);
+}
+
+#playerImg.choice-change {
+  animation: choice-change-player 0.45s ease-out;
+}
+
+#computerImg.choice-change {
+  animation: choice-change-comp 0.45s ease-out;
+}
+
+@keyframes choice-change-player {
+  from {
+    transform: translateY(15px) scale(0.85) rotate(45deg);
+  }
+  to {
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice-change {
+    animation: none;
+  }
+}
+
+@keyframes choice-change-comp {
+  from {
+    transform: translateY(15px) scale(0.85) rotate(-45deg);
+  }
+  to {
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice-change {
+    animation: none;
+  }
 }

@@ -14,6 +14,14 @@ let playerWins = 0;
 let computerWins = 0;
 let bestOf = 3;
 
+function updateChoiceImage(imageId, choice) {
+    const image = document.getElementById(imageId)
+    image.classList.remove("choice-change")
+    image.src = `images/${choice}.svg`
+    void image.offsetWidth
+    image.classList.add("choice-change")
+}
+
 //function play round
 function playRound(playerChoice) {
     console.log('playuer has picked' + playerChoice);
@@ -36,8 +44,8 @@ function playRound(playerChoice) {
     console.log("Computer picked: " + computerChoice);
 
     //show choices as images on screen
-    document.getElementById('playerImg').src = "images/" + playerChoice + ".svg"
-    document.getElementById('computerImg').src = "images/" + computerChoice + ".svg"
+    updateChoiceImage('playerImg', playerChoice);
+    updateChoiceImage('computerImg', computerChoice);
 
     let winner
     
@@ -83,8 +91,8 @@ function resetGame(roundCount = bestOf) {
     computerWins = 0
     document.getElementById('playerScore').textContent = playerWins
     document.getElementById('computerScore').textContent = computerWins
-    document.getElementById('playerImg').src = 'images/mystery.svg'
-    document.getElementById('computerImg').src = 'images/mystery.svg'
+    updateChoiceImage('playerImg', 'mystery')
+    updateChoiceImage('computerImg', 'mystery')
     document.getElementById('winBanner').classList.add('d-none')
     document.getElementById('choiceButtons').classList.remove('d-none')
     bestOf = roundCount
