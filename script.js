@@ -103,10 +103,10 @@ function resetGame(roundCount = bestOf) {
 }
 
 //shows more round options
-function moreRounds() {
-    if (document.getElementById('moreRounds').classList.contains('d-none')) {
-        document.getElementById('moreRounds').classList.remove('d-none')
+function reveal(object) {
+    if (document.getElementById(object).classList.contains('d-none')) {
+        document.getElementById(object).classList.remove('d-none')
     } else {
-        document.getElementById('moreRounds').classList.add('d-none')
+        document.getElementById(object).classList.add('d-none')
     }
 }
