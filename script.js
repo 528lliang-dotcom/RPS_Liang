@@ -1,12 +1,12 @@
 //Get user name
 
-let playerName = prompt("What is your name?");
+let playerName = prompt(`What is your name?`);
 
 if (playerName === "" || playerName === null) {
     playerName = "Idiot";
 };
 
-document.getElementById("greeting").textContent = 'Welcome, ' + playerName + "!";
+document.getElementById("greeting").textContent = `Welcome, ${playerName}!`;
 document.getElementById("playerLabel").textContent =  playerName;
 
 //set scoring variables including amount needed to win
@@ -24,7 +24,7 @@ function updateChoiceImage(imageId, choice) {
 
 //function play round
 function playRound(playerChoice) {
-    console.log('playuer has picked' + playerChoice);
+    console.log(`Player picked: ${playerChoice}`);
 
     //Get computer choice
     let randomNumber = Math.floor(Math.random()*3);
@@ -41,7 +41,7 @@ function playRound(playerChoice) {
             break;
     };
 
-    console.log("Computer picked: " + computerChoice);
+    console.log(`Computer picked: ${computerChoice}`);
 
     //show choices as images on screen
     updateChoiceImage('playerImg', playerChoice);
@@ -65,19 +65,19 @@ function playRound(playerChoice) {
         document.getElementById('roundResult').textContent = `${playerName} picked ${playerChoice.toLowerCase()}. Computer picked ${computerChoice.toLowerCase()}. Computer wins.`
     }
 
-    console.log('The winner is ' + winner)
+    console.log(`Winner is: ${winner}`)
     
 
     console.log(playerWins, computerWins)
 
     //decide series winner
     if (playerWins === Math.ceil(bestOf/2)) {
-        document.getElementById('winMessage').textContent = 'Series over, ' + playerName + ' wins!'
+        document.getElementById('winMessage').textContent = `Series over, ${playerName} wins!`
         document.getElementById('winBanner').classList.remove("d-none")
         document.getElementById('choiceButtons').classList.add('d-none')
         document.querySelector(':root').style.setProperty('--main-color', 'var(--win-color)')
     } else if  (computerWins === Math.ceil(bestOf/2)) {
-        document.getElementById('winMessage').textContent = 'Series over, computer wins!'
+        document.getElementById('winMessage').textContent = `Series over, computer wins!`
         document.getElementById('winBanner').classList.remove("d-none")
         document.getElementById('choiceButtons').classList.add('d-none')
         document.querySelector(':root').style.setProperty('--main-color', 'var(--lose-color)')
