@@ -13,13 +13,16 @@
     <div class="w-75 h-75 top-50 start-50 translate-middle position-absolute rounded-5 justify-content-center align-content-center p-5" id="myForm">
       <form class="container-fluid">
         <div class="row m-5 justify-content-center">
-        <label for="userName" class="form-label col-12 col-md-4 text-center">Your name here</label>
-        <input type="text" class="col-12 col-md-4" placeholder="Your name">
+          <label for="userName" class="form-label col-12 col-md-4 text-center">
+            Your name here
+          </label>
+          <input type="text" id="userName" name="userName" class="col-12 col-md-4 bg-transparent" placeholder="Your name" autocomplete="on">
         </div>
-        <div class="row m-5">
-          a
-        </div>
+        
       </form>
+      <div class="row m-5">
+        <button onclick="start()">Start game</button>
+      </div>
     </div>
   </div>
 

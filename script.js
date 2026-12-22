@@ -1,13 +1,6 @@
-//Get user name
+let playerName
 
-let playerName = prompt(`What is your name?`);
 
-if (playerName === "" || playerName === null) {
-    playerName = "Idiot";
-};
-
-document.getElementById("greeting").textContent = `Welcome, ${playerName}!`;
-document.getElementById("playerLabel").textContent =  playerName;
 
 //set scoring variables including amount needed to win
 let playerWins = 0;
@@ -21,6 +14,34 @@ function reveal(object) {
     } else {
         document.getElementById(object).classList.add('d-none')
     }
+}
+
+//reset everything
+function resetGame(roundCount = bestOf) {
+    playerWins = 0
+    computerWins = 0
+    document.getElementById('playerScore').textContent = playerWins
+    document.getElementById('computerScore').textContent = computerWins
+    updateChoiceImage('playerImg', 'mystery')
+    updateChoiceImage('computerImg', 'mystery')
+    document.getElementById('winBanner').classList.add('d-none')
+    document.getElementById('choiceButtons').classList.remove('d-none')
+    bestOf = roundCount
+    document.getElementById('bestOf').textContent = `Best of ${roundCount}`
+    document.getElementById('lead').textContent = `First to win ${Math.ceil(roundCount/2)} rounds takes the series.`
+    document.getElementById('moreRounds').classList.add('d-none')
+    document.querySelector(':root').style.setProperty('--main-color', '#4800ce')
+}
+
+function start() {
+    //Get user name
+    playerName = document.getElementById('userName').value
+    if (playerName === "" || playerName === null) {
+        playerName = "Idiot";
+    };
+    //change the username in the html
+    document.getElementById("greeting").textContent = `Welcome, ${playerName}!`;
+    document.getElementById("playerLabel").textContent =  playerName;
 }
 
 function updateChoiceImage(imageId, choice) {
@@ -92,22 +113,5 @@ function playRound(playerChoice) {
         document.querySelector(':root').style.setProperty('--main-color', 'var(--lose-color)')
     }
 
-}
-
-//reset everything
-function resetGame(roundCount = bestOf) {
-    playerWins = 0
-    computerWins = 0
-    document.getElementById('playerScore').textContent = playerWins
-    document.getElementById('computerScore').textContent = computerWins
-    updateChoiceImage('playerImg', 'mystery')
-    updateChoiceImage('computerImg', 'mystery')
-    document.getElementById('winBanner').classList.add('d-none')
-    document.getElementById('choiceButtons').classList.remove('d-none')
-    bestOf = roundCount
-    document.getElementById('bestOf').textContent = `Best of ${roundCount}`
-    document.getElementById('lead').textContent = `First to win ${Math.ceil(roundCount/2)} rounds takes the series.`
-    document.getElementById('moreRounds').classList.add('d-none')
-    document.querySelector(':root').style.setProperty('--main-color', '#4800ce')
 }
 
