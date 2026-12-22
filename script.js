@@ -5,7 +5,7 @@ let playerName
 //set scoring variables including amount needed to win
 let playerWins = 0;
 let computerWins = 0;
-let bestOf = 3;
+let bestOf;
 
 //shows more round options
 function reveal(object) {
@@ -14,6 +14,10 @@ function reveal(object) {
     } else {
         document.getElementById(object).classList.add('d-none')
     }
+}
+
+function setBestOf(number) {
+    bestOf = number
 }
 
 //reset everything
@@ -42,6 +46,9 @@ function start() {
     //change the username in the html
     document.getElementById("greeting").textContent = `Welcome, ${playerName}!`;
     document.getElementById("playerLabel").textContent =  playerName;
+
+    resetGame()
+    reveal('startPopup')
 }
 
 function updateChoiceImage(imageId, choice) {

@@ -16,12 +16,24 @@
           <label for="userName" class="form-label col-12 col-md-4 text-center">
             Your name here
           </label>
-          <input type="text" id="userName" name="userName" class="col-12 col-md-4 bg-transparent" placeholder="Your name" autocomplete="on">
+          <input type="text" id="userName" name="userName" class="col-12 col-md-4 bg-dark rounded-5 border-0 text-reset" placeholder="Your name" autocomplete="on">
+          <br>
+          
+      <div class="row m-5">
         </div>
         
       </form>
-      <div class="row m-5">
-        <button onclick="start()">Start game</button>
+      <p class="form-label col-12 col-md-4 text-center">
+        Select the amount of games to play
+      </p>
+      <div class="d-block text-center">
+        <button class="btn btn-reset" onclick="setBestOf(3)">Best of 3</button>
+        <button class="btn btn-reset" onclick="setBestOf(5)">Best of 5</button>
+        <button class="btn btn-reset" onclick="setBestOf(7)">Best of 7</button>
+        <button class="btn btn-reset" onclick="setBestOf(9)">Best of 9</button>
+      </div>
+
+      <button onclick="start()" class="btn btn-reset col-12 md-col-5">Start game</button>
       </div>
     </div>
   </div>
