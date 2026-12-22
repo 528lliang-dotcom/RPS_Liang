@@ -14,6 +14,15 @@ let playerWins = 0;
 let computerWins = 0;
 let bestOf = 3;
 
+//shows more round options
+function reveal(object) {
+    if (document.getElementById(object).classList.contains('d-none')) {
+        document.getElementById(object).classList.remove('d-none')
+    } else {
+        document.getElementById(object).classList.add('d-none')
+    }
+}
+
 function updateChoiceImage(imageId, choice) {
     const image = document.getElementById(imageId)
     image.classList.remove("choice-change")
@@ -102,11 +111,3 @@ function resetGame(roundCount = bestOf) {
     document.querySelector(':root').style.setProperty('--main-color', '#4800ce')
 }
 
-//shows more round options
-function reveal(object) {
-    if (document.getElementById(object).classList.contains('d-none')) {
-        document.getElementById(object).classList.remove('d-none')
-    } else {
-        document.getElementById(object).classList.add('d-none')
-    }
-}
